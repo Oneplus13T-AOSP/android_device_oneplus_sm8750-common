@@ -127,6 +127,26 @@ def fixup_dolby_vision_codecs(ctx, file, file_path, *args, **kwargs):
     path.write_text(result)
 
 
+def fixup_codec2_store_allocation(ctx, file, file_path, *args, **kwargs):
+    """Match the COS 17 video service allocation to PixelOS's 0x160-byte store."""
+    # The service allocates ComponentStore itself before calling the
+    # source-built libcodec2_aidl constructor. COS uses 0x150 bytes, but the
+    # current class needs 0x160: its roster root/size occupy 0x150/0x158.
+    # Match malloc + argument setup + constructor call as well as the size.
+    # Reject other builds instead of silently leaving a heap overflow in place.
+    path = Path(file_path)
+    original = bytes.fromhex('002a805268040094e1230091f40300aa5f040094')
+    # AArch64: mov w0, #0x150 -> mov w0, #0x160.
+    replacement = bytes.fromhex('002c8052') + original[4:]
+    data = path.read_bytes()
+    old_count, new_count = data.count(original), data.count(replacement)
+    if old_count == 0 and new_count == 1:
+        return
+    if old_count != 1 or new_count != 0:
+        raise ValueError(f'{path.name}: unexpected Codec2 store allocation; re-audit ABI')
+    path.write_bytes(data.replace(original, replacement, 1))
+
+
 blob_fixups: blob_fixups_user_type = {
     'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service_uff': blob_fixup()
         .add_needed('libshims_aidl_fingerprint_v3.oplus.so'),
@@ -151,6 +171,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('lseek: 1'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+    'vendor/bin/hw/vendor.qti.media.c2@1.0-service': blob_fixup()
+        .call(fixup_codec2_store_allocation, need_tmp_dir=False),
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
         .regex_replace(r'.*\bzram or zsmalloc\b.*\n', '')
         .regex_replace(r'-e "zram" -e "zsmalloc"', ''),
