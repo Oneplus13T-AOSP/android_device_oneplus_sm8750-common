@@ -46,6 +46,7 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.oplus.hardware.subsys_radio-V2-ndk',
     ): lib_fixup_compat_suffix,
     (
+        'com.qualcomm.qti.dpm.api@1.0',
         'vendor.qti.ImsRtpService-V1-ndk',
         'vendor.qti.diaghal-V1-ndk',
         'vendor.qti.hardware.dpmaidlservice-V1-ndk',
