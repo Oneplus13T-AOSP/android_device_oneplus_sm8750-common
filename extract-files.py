@@ -170,7 +170,7 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libwfdavenhancements.so': blob_fixup()
         .binary_regex_replace(b'\xe8\\\x5e\x40\xf9', b'\xe8\x5a\x40\xf9'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
     'vendor/bin/hw/vendor.qti.media.c2@1.0-service': blob_fixup()
         .call(fixup_codec2_store_allocation, need_tmp_dir=False),
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
