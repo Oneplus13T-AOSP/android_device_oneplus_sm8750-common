@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2653_17.0.1.202(EX01)).
+## are from OnePlus 13T (PKX110_17.0.2.300(CN01)).
 
 # ACDBs
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_4.2_enpuv5.pmd
@@ -29,7 +29,6 @@ odm/etc/audio_algos_ver/OPREC_version.txt
 odm/etc/audio_algos_ver/OPSPT_Version.txt
 odm/etc/audio_algos_ver/OPSR_Version.txt
 odm/etc/audio_algos_ver/OPVE_Version.txt
-odm/etc/init/init.audio.rc
 odm/lib64/libSchedAssistExtImpl_vendor.so
 odm/lib64/libtfa98xx.so
 vendor/etc/models/acd/environment.eai
@@ -414,7 +413,6 @@ vendor/lib64/libAlacSwDec.so
 vendor/lib64/libApeSwDec.so
 vendor/lib64/libFlacSwDec.so
 vendor/lib64/libmmosal_vendor.so
-vendor/lib64/libqc2vppfilter.so
 vendor/lib64/libqcodec2_base.so
 vendor/lib64/libqcodec2_basecodec.so
 vendor/lib64/libqcodec2_core.so
@@ -442,6 +440,7 @@ vendor/etc/public.libraries.txt
 
 # OPLUS Charger
 odm/bin/hw/gauged
+odm/bin/hw/ufcsd
 odm/bin/hw/vendor.oplus.hardware.charger-V12-service
 odm/bin/hw/wlschgd
 odm/etc/init/vendor.oplus.hardware.charger-V12-service.rc
